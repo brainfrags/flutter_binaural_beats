@@ -77,13 +77,13 @@ Input ranges (values outside are clamped): carrier 20–1500 Hz, beat 0.5–40 H
 | `defaultFade` | 800 ms | Fade for play/pause/resume/stop. |
 | `timerFadeOut` | 10 s | Fade when the timer ends. |
 
-On Android, `mixWithOthers` does not request audio focus (any focus request makes other apps pause or duck).
+On Android, `mixWithOthers` does not request audio focus (any focus request makes other apps pause or duck). On Windows and Linux these options have no effect.
 
 ## Background playback
 
 `audio_service` allows one handler per app.
 
-- **No handler of your own:** call `BinauralBeatsAudioHandler.register()` once in `main()` before `runApp` (Android and iOS). It shows play/pause/stop in the notification and lock screen.
+- **No handler of your own:** call `BinauralBeatsAudioHandler.register()` once in `main()` before `runApp`. On Android, iOS and macOS it shows play/pause/stop in the notification and lock screen; on Windows and Linux it does nothing.
 - **You already use audio_service:** forward your handler's play/pause/stop to `BinauralBeats`.
 
 While playing, the package calls `SoLoud.instance.setAudioDeviceIdleTimeout(null)` so the output device is not stopped while the phone sleeps, and restores the default 500 ms when stopped.
@@ -139,9 +139,19 @@ class MainActivity : AudioServiceActivity()
 
 The audio session uses the `playback` category, so sound also plays with the silent switch on.
 
-### Windows / macOS / Linux / web
+### Windows
 
-Play, stop and the timer work. Background service and audio-session options do nothing there.
+Supported. No extra settings in the app.
+
+- Windows development needs Visual Studio with the "Desktop development with C++" workload (normal Flutter Windows requirement).
+- Playback keeps going when the window is minimized, so no background service is needed. `BinauralBeatsAudioHandler.register()` returns null and does nothing.
+- `audio_session` has no Windows support, so the package skips it: `audioMode` and `interruptionBehavior` have no effect, and playback always mixes with other apps.
+- No media controls in the taskbar or lock screen.
+- When the PC goes to sleep, audio stops.
+
+### macOS / Linux
+
+macOS works like iOS (audio session and audio_service supported). Linux works like Windows (no audio session, no background service).
 
 ## Example
 
@@ -151,10 +161,10 @@ Platform folders are not committed. Create them first:
 
 ```sh
 cd example
-flutter create . --platforms=android,ios,windows
+flutter create . --platforms=windows,android,ios
 ```
 
-Then apply the Android and iOS settings above and run.
+Then apply the Android and iOS settings above (Windows needs none) and run.
 
 ## Notes
 

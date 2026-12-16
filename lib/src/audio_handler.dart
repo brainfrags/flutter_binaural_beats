@@ -1,4 +1,5 @@
 import 'package:audio_service/audio_service.dart';
+import 'package:flutter/foundation.dart';
 
 import 'binaural_beats.dart';
 
@@ -7,7 +8,9 @@ import 'binaural_beats.dart';
 /// lock screen and Control Center.
 ///
 /// `audio_service` allows one handler per app. If your app has no handler
-/// of its own, call [register] once at startup (Android and iOS only).
+/// of its own, call [register] once at startup. It only does something on
+/// Android, iOS and macOS ([isSupported]); on Windows and Linux it returns
+/// null, and playback keeps going when the window is minimized anyway.
 /// If it already has one, forward its play/pause/stop to [BinauralBeats]
 /// instead of using this class.
 class BinauralBeatsAudioHandler extends BaseAudioHandler {
@@ -24,20 +27,32 @@ class BinauralBeatsAudioHandler extends BaseAudioHandler {
     isLive: true,
   );
 
+  /// Whether `audio_service` works on this platform (Android, iOS, macOS).
+  static bool get isSupported =>
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS ||
+          defaultTargetPlatform == TargetPlatform.macOS);
+
   /// Registers this handler with `audio_service`. Call once, after
   /// `WidgetsFlutterBinding.ensureInitialized()`.
-  static Future<BinauralBeatsAudioHandler> register({
+  ///
+  /// Returns null without doing anything where [isSupported] is false
+  /// (Windows, Linux, web).
+  static Future<BinauralBeatsAudioHandler?> register({
     AudioServiceConfig config = const AudioServiceConfig(
       androidNotificationChannelId: 'flutter_binaural_beats.playback',
       androidNotificationChannelName: 'Binaural beats',
       androidNotificationOngoing: true,
     ),
     MediaItem? item,
-  }) =>
-      AudioService.init(
-        builder: () => BinauralBeatsAudioHandler(item: item),
-        config: config,
-      );
+  }) async {
+    if (!isSupported) return null;
+    return AudioService.init(
+      builder: () => BinauralBeatsAudioHandler(item: item),
+      config: config,
+    );
+  }
 
   /// Play after a pause, or start again with the last frequencies.
   @override

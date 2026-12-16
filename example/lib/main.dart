@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_binaural_beats/flutter_binaural_beats.dart';
@@ -16,12 +15,9 @@ const presets = <(String, double)>[
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Background playback + notification controls (Android / iOS only).
-  if (!kIsWeb &&
-      (defaultTargetPlatform == TargetPlatform.android ||
-          defaultTargetPlatform == TargetPlatform.iOS)) {
-    await BinauralBeatsAudioHandler.register();
-  }
+  // Background playback + notification controls. Does nothing on Windows,
+  // where the app keeps playing when minimized.
+  await BinauralBeatsAudioHandler.register();
 
   await BinauralBeats.init(
     const BinauralBeatsOptions(

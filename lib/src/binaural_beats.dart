@@ -72,7 +72,7 @@ abstract final class BinauralBeats {
         _leftSource = await _soloud.loadWaveform(WaveForm.sin, false, 1, 0);
         _rightSource = await _soloud.loadWaveform(WaveForm.sin, false, 1, 0);
 
-        if (!kIsWeb) {
+        if (_hasAudioSession) {
           final session = await AudioSession.instance;
           await session.configure(_sessionConfiguration(options.audioMode));
           _session = session;
@@ -316,6 +316,15 @@ abstract final class BinauralBeats {
         ),
     };
   }
+
+  /// Platforms where `audio_session` has a native side. On Windows and
+  /// Linux it has none (calling it would throw), and desktop apps keep
+  /// playing when minimized, so no session is needed there.
+  static bool get _hasAudioSession =>
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS ||
+          defaultTargetPlatform == TargetPlatform.macOS);
 
   /// On Android, requesting audio focus always makes other apps pause or
   /// duck, so in [BinauralAudioMode.mixWithOthers] focus is not requested.
