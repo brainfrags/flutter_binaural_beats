@@ -4,6 +4,7 @@
 - [ ] `pubspec.yaml` 작성 (패키지 이름 flutter_binaural_beats, flutter_soloud 의존성)
 - [ ] `lib/` 공개 API 파일 + `lib/src/` 내부 구조 잡기
 - [ ] 공개 API 초안: `BinauralBeats.init / play / stop / dispose`
+- [ ] init 옵션 초안: 오디오 모드(함께 재생 / 다른 소리 줄이기 / 단독), 끼어들기 동작(멈춤 / 계속)
 
 ## 2. 톤 생성
 - [ ] SoLoud 초기화·해제 처리
@@ -31,7 +32,9 @@
 - [ ] audio_service 연결 (재생·정지 알림)
 - [ ] Android: `setAudioDeviceIdleTimeout(null)`로 잠자기 중 끊김 막기
 - [ ] iOS: 백그라운드 오디오 설정 안내 정리
-- [ ] 전화·다른 앱 소리 들어올 때 처리 (오디오 포커스)
+- [ ] audio_session으로 오디오 모드 적용 (iOS 오디오 세션, Android 오디오 포커스)
+- [ ] 전화 등 끼어들 때 옵션대로 멈춤/계속, 끝나면 자동 재개
+- [ ] 같은 앱 안 다른 플레이어(just_audio 등)와 동시 재생 확인
 
 ## 7. 예제
 - [ ] `example/` 앱: 프리셋 선택 + 주파수 슬라이더 + 재생 버튼
