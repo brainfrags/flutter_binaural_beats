@@ -1,0 +1,44 @@
+# TODO
+
+## 1. 패키지 구조
+- [ ] `pubspec.yaml` 작성 (패키지 이름 flutter_binaural_beats, flutter_soloud 의존성)
+- [ ] `lib/` 공개 API 파일 + `lib/src/` 내부 구조 잡기
+- [ ] 공개 API 초안: `BinauralBeats.init / play / stop / dispose`
+
+## 2. 톤 생성
+- [ ] SoLoud 초기화·해제 처리
+- [ ] `loadWaveform`(사인파)로 톤 2개 만들기
+- [ ] 두 톤 동시 시작·동시 정지 (위상 어긋남 없이)
+
+## 3. 좌우 분리
+- [ ] 톤 A는 왼쪽, 톤 B는 오른쪽으로 `setPanAbsolute`
+- [ ] 이어폰으로 좌우가 완전히 갈리는지 확인
+
+## 4. 주파수·볼륨 제어
+- [ ] 기본 주파수(carrier)·비트 주파수(beat) 입력 → 좌 = carrier, 우 = carrier + beat
+- [ ] 재생 중 주파수 변경 (`setWaveformFreq`)
+- [ ] 주파수 바꿀 때 딸깍 소리 나는지 테스트
+- [ ] 딸깍 소리 나면: 버퍼 스트림 + 위상 이어지는 자체 사인파 생성기로 교체
+- [ ] 볼륨 조절 + 페이드 인/아웃
+- [ ] 입력 범위 제한 (carrier 20~1500Hz, beat 0.5~40Hz 등)
+
+## 5. 프리셋
+- [ ] 프리셋 모델 (이름, carrier, beat, 길이)
+- [ ] 기본 프리셋: 델타·세타·알파·베타·감마
+- [ ] 타이머 (설정 시간 후 페이드 아웃 정지)
+
+## 6. 백그라운드 재생
+- [ ] audio_service 연결 (재생·정지 알림)
+- [ ] Android: `setAudioDeviceIdleTimeout(null)`로 잠자기 중 끊김 막기
+- [ ] iOS: 백그라운드 오디오 설정 안내 정리
+- [ ] 전화·다른 앱 소리 들어올 때 처리 (오디오 포커스)
+
+## 7. 예제
+- [ ] `example/` 앱: 프리셋 선택 + 주파수 슬라이더 + 재생 버튼
+- [ ] 예제에서 백그라운드 재생 확인
+
+## 8. 테스트·문서
+- [ ] 주파수 계산·프리셋 단위 테스트
+- [ ] 실기기 테스트: Android, iOS, Windows
+- [ ] README에 사용법·플랫폼 설정 추가
+- [ ] CHANGELOG 시작, 0.1.0 태그
