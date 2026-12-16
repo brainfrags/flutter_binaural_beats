@@ -1,0 +1,27 @@
+name: flutter_binaural_beats
+description: Reusable Flutter feature that plays binaural beats (two sine tones, one per ear) with fades, a sleep timer, audio-session modes and background playback.
+version: 0.1.0
+repository: https://github.com/brainfrags/flutter_binaural_beats
+issue_tracker: https://github.com/brainfrags/flutter_binaural_beats/issues
+topics:
+  - audio
+  - binaural-beats
+  - soloud
+
+environment:
+  sdk: ">=3.11.0 <4.0.0"
+  flutter: ">=3.41.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_soloud: ^5.6.0
+  audio_session: ^0.2.4
+  audio_service: ^0.18.19
+  clock: ^1.1.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  fake_async: ^1.3.3
+  flutter_lints: ^6.0.0

@@ -58,3 +58,6 @@ xcuserdata/
 # Linux / Windows
 **/linux/flutter/ephemeral/
 **/windows/flutter/ephemeral/
+
+# Package lock file (not committed for packages)
+/pubspec.lock
